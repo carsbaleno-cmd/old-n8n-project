@@ -1,0 +1,98 @@
+name: n8n-lab
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: n8n-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    # ✅ No port exposed to host – secure by default
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - n8n_network
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:1.94.1
+    container_name: n8n-main
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      # ---------- Database ----------
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_PORT: 5432
+      DB_POSTGRESDB_DATABASE: ${POSTGRES_DB}
+      DB_POSTGRESDB_USER: ${POSTGRES_USER}        # ✅ Using root user – simpler
+      DB_POSTGRESDB_PASSWORD: ${POSTGRES_PASSWORD}
+
+      # ---------- Security ----------
+      N8N_API_KEY: ${N8N_API_KEY}                # ✅ Fixed env var
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+      N8N_SECURE_COOKIE: "false"
+      N8N_COMMUNITY_PACKAGES_ENABLED: "false"
+
+      # ---------- ✅ MCP BUILT-IN DISABLED ----------
+      N8N_MCP_SERVER_ENABLED: "false"
+
+      # ---------- Logging ----------
+      N8N_LOG_LEVEL: info
+      N8N_LOG_OUTPUT: console,file
+      N8N_LOG_FILE_LOCATION: /home/node/.n8n/logs/n8n.log
+
+      # ---------- Performance ----------
+      N8N_CONCURRENCY_PRODUCTION: 5
+      N8N_PAYLOAD_SIZE_MAX: 32
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: 168
+      N8N_EXECUTIONS_PROCESS: main
+
+      # ---------- Webhooks ----------
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      WEBHOOK_URL: http://localhost:5678/
+
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./logs:/home/node/.n8n/logs
+      - ./workflows:/home/node/.n8n/workflows   # optional
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - n8n_network
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5678/healthz || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+
+networks:
+  n8n_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    name: n8n_postgres_data
+  n8n_data:
+    name: n8n_data
