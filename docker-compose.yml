@@ -11,7 +11,7 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
     volumes:
       - postgres_data:/var/lib/postgresql/data
-    # ✅ No port exposed to host – secure by default
+    # ✅ No init-db.sql – uses root user directly
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 10s
@@ -26,7 +26,7 @@ services:
           memory: 1G
 
   n8n:
-    image: docker.n8n.io/n8nio/n8n:1.94.1
+    image: docker.n8n.io/n8nio/n8n:2.33.4    # ✅ Supports Instance-level MCP
     container_name: n8n-main
     restart: unless-stopped
     ports:
@@ -37,19 +37,24 @@ services:
       DB_POSTGRESDB_HOST: postgres
       DB_POSTGRESDB_PORT: 5432
       DB_POSTGRESDB_DATABASE: ${POSTGRES_DB}
-      DB_POSTGRESDB_USER: ${POSTGRES_USER}        # ✅ Using root user – simpler
+      DB_POSTGRESDB_USER: ${POSTGRES_USER}          # ✅ Root user (simple & reliable)
       DB_POSTGRESDB_PASSWORD: ${POSTGRES_PASSWORD}
 
       # ---------- Security ----------
-      N8N_API_KEY: ${N8N_API_KEY}                # ✅ Fixed env var
-      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
-      N8N_SECURE_COOKIE: "false"
+      N8N_SECURE_COOKIE: "false"                    # Required for HTTP localhost
       N8N_COMMUNITY_PACKAGES_ENABLED: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
 
-      # ---------- ✅ MCP BUILT-IN DISABLED ----------
-      N8N_MCP_SERVER_ENABLED: "false"
+      # ---------- ✅ MCP Configuration (Instance-level) ----------
+      # Enables the built-in MCP server
+      N8N_MCP_ENABLED: "true"
+      # Sets a fixed Bearer token (so you don't need to copy from UI)
+      N8N_MCP_ACCESS_TOKEN: ${MCP_ACCESS_TOKEN}
+      # Optional: change the port if needed (default is 5678, same as UI)
+      # N8N_MCP_PORT: 5678
 
-      # ---------- Logging ----------
+      # ---------- Logging (Debug) ----------
       N8N_LOG_LEVEL: info
       N8N_LOG_OUTPUT: console,file
       N8N_LOG_FILE_LOCATION: /home/node/.n8n/logs/n8n.log
@@ -70,7 +75,7 @@ services:
     volumes:
       - n8n_data:/home/node/.n8n
       - ./logs:/home/node/.n8n/logs
-      - ./workflows:/home/node/.n8n/workflows   # optional
+      - ./workflows:/home/node/.n8n/workflows
     depends_on:
       postgres:
         condition: service_healthy
@@ -95,4 +100,4 @@ volumes:
   postgres_data:
     name: n8n_postgres_data
   n8n_data:
-    name: n8n_data
+    name: n8n_dataf
