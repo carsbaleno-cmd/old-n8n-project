@@ -1,0 +1,137 @@
+<div style="font-family:Calibri,sans-serif;max-width:800px;margin:0 auto;padding:20px;">
+
+<div style="text-align:center;margin-bottom:16px;">
+  <div style="font-size:20pt;font-weight:bold;color:#1F3864;">{{ $json.contactName }}</div>
+  <div style="font-size:12pt;color:#595959;margin-top:4px;">{{ $json.tailoredTitle || $json.jobTitle }}</div>
+  <div style="font-size:9pt;color:#595959;margin-top:4px;">{{ $json.contactLocation }} &nbsp;|&nbsp; {{ $json.contactPhone }} &nbsp;|&nbsp; {{ $json.contactEmail }} &nbsp;|&nbsp; {{ $json.contactLinkedIn }}</div>
+  <div style="font-size:10pt;font-weight:bold;color:#1F3864;margin-top:4px;">PMP® &nbsp;|&nbsp; CSM®</div>
+</div>
+
+<div style="background:#1F3864;color:#fff;padding:10px 16px;border-radius:6px;margin-bottom:12px;">
+  <table style="width:100%;border-collapse:collapse;"><tr>
+    <td style="font-size:11pt;font-weight:bold;">{{ $json.company }} — {{ $json.jobTitle }}</td>
+    <td style="text-align:right;font-size:11pt;">Profile match: <span style="font-size:14pt;font-weight:bold;">{{ $json.atsScore }}%</span></td>
+  </tr></table>
+</div>
+
+<table style="width:100%;border-collapse:collapse;margin-bottom:16px;font-size:9pt;">
+  <tr>
+    <td style="padding:6px 8px;background:#D6E4F0;font-weight:bold;width:22%;border:1px solid #B8CCE4;">Recommendation</td>
+    <td style="padding:6px 8px;border:1px solid #ccc;width:28%;">{{ $json.applyRecommendation }}</td>
+    <td style="padding:6px 8px;background:#D6E4F0;font-weight:bold;width:22%;border:1px solid #B8CCE4;">Top Keywords</td>
+    <td style="padding:6px 8px;border:1px solid #ccc;width:28%;">{{ $json.top5Keywords }}</td>
+  </tr>
+  <tr>
+    <td style="padding:6px 8px;background:#D6E4F0;font-weight:bold;border:1px solid #B8CCE4;">Reason</td>
+    <td style="padding:6px 8px;border:1px solid #ccc;" colspan="3">{{ $json.applyReason }}</td>
+  </tr>
+  <tr>
+    <td style="padding:6px 8px;background:#D6E4F0;font-weight:bold;border:1px solid #B8CCE4;">Gaps</td>
+    <td style="padding:6px 8px;border:1px solid #ccc;" colspan="3">{{ $json.identifiedGaps }}</td>
+  </tr>
+  <tr>
+    <td style="padding:6px 8px;background:#D6E4F0;font-weight:bold;border:1px solid #B8CCE4;">Apply</td>
+    <td style="padding:6px 8px;border:1px solid #ccc;" colspan="3">
+      <a href="{{ $json.jobURL }}" style="color:#1F3864;font-weight:bold;">Apply Now</a>
+      &nbsp;|&nbsp; {{ $json.jobType }} &nbsp;|&nbsp; {{ $json.salary }}
+    </td>
+  </tr>
+</table>
+
+<div style="font-size:11pt;font-weight:bold;color:#1F3864;text-transform:uppercase;border-bottom:2px solid #1F3864;padding-bottom:2px;margin-top:14px;margin-bottom:6px;">Professional Summary</div>
+<ul style="margin:4px 0;padding-left:20px;">
+{{ $json.professionalSummary.split('\n').map(function(l){ return l.trim() ? '<li style="margin-bottom:3px;font-size:10pt;">' + l.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>') + '</li>' : ''; }).join('') }}
+</ul>
+
+<div style="font-size:11pt;font-weight:bold;color:#1F3864;text-transform:uppercase;border-bottom:2px solid #1F3864;padding-bottom:2px;margin-top:14px;margin-bottom:6px;">Core Competencies</div>
+<table style="width:100%;border-collapse:collapse;margin-bottom:12px;font-size:9pt;">
+{{ (function(){
+  var skills = $json.coreCompetencies.split(', ');
+  var rows = '';
+  for(var i=0; i<skills.length; i+=4){
+    var bg = i === 0 ? 'background:#D6E4F0;' : (i % 8 === 0 ? 'background:#D6E4F0;' : 'background:#EDF2F7;');
+    rows += '<tr>';
+    for(var j=0; j<4; j++){
+      var s = skills[i+j] || '';
+      rows += '<td style="padding:6px 8px;border:1px solid #B8CCE4;text-align:center;font-weight:bold;' + bg + '">' + s + '</td>';
+    }
+    rows += '</tr>';
+  }
+  return rows;
+})() }}
+</table>
+
+<div style="font-size:11pt;font-weight:bold;color:#1F3864;text-transform:uppercase;border-bottom:2px solid #1F3864;padding-bottom:2px;margin-top:14px;margin-bottom:10px;">Key Project Highlights</div>
+
+{{ [
+  {name: $json.project1Name, domain: $json.project1Domain, summary: $json.project1Summary, purpose: $json.project1Purpose, tech: $json.project1Technology, role: $json.project1Responsibilities, result: $json.project1Result, align: $json.project1Alignment},
+  {name: $json.project2Name, domain: $json.project2Domain, summary: $json.project2Summary, purpose: $json.project2Purpose, tech: $json.project2Technology, role: $json.project2Responsibilities, result: $json.project2Result, align: $json.project2Alignment},
+  {name: $json.project3Name, domain: $json.project3Domain, summary: $json.project3Summary, purpose: $json.project3Purpose, tech: $json.project3Technology, role: $json.project3Responsibilities, result: $json.project3Result, align: $json.project3Alignment},
+  {name: $json.project4Name, domain: $json.project4Domain, summary: $json.project4Summary, purpose: $json.project4Purpose, tech: $json.project4Technology, role: $json.project4Responsibilities, result: $json.project4Result, align: $json.project4Alignment}
+].filter(function(p){ return p.name; }).map(function(p){
+  var html = '<div style="margin-bottom:14px;">';
+  html += '<div style="font-size:10pt;font-weight:bold;color:#1F3864;">' + p.name + ' | ' + p.domain + '</div>';
+
+  if(p.summary){
+    html += '<p style="font-size:9.5pt;margin:4px 0;color:#333;"><strong>Summary:</strong> ' + p.summary + '</p>';
+  }
+  if(p.purpose){
+    html += '<p style="font-size:9.5pt;margin:4px 0;color:#333;"><strong>Purpose:</strong> ' + p.purpose + '</p>';
+  }
+  if(p.tech){
+    html += '<p style="font-size:9.5pt;margin:4px 0;color:#555;"><strong>Technology:</strong> ' + p.tech + '</p>';
+  }
+  if(p.role){
+    html += '<div style="font-size:9.5pt;margin:4px 0;"><strong>My Role:</strong></div>';
+    html += '<ul style="margin:2px 0;padding-left:20px;">';
+    p.role.split('\n').forEach(function(b){
+      if(b.trim()) html += '<li style="margin-bottom:2px;font-size:9.5pt;">' + b.trim() + '</li>';
+    });
+    html += '</ul>';
+  }
+  if(p.result){
+    html += '<p style="font-size:9.5pt;margin:4px 0;"><strong>Result:</strong> ' + p.result + '</p>';
+  }
+  if(p.align){
+    html += '<p style="font-size:9pt;margin:4px 0;color:#666;font-style:italic;">JD Alignment: ' + p.align + '</p>';
+  }
+  html += '</div>';
+  return html;
+}).join('') }}
+
+<div style="font-size:11pt;font-weight:bold;color:#1F3864;text-transform:uppercase;border-bottom:2px solid #1F3864;padding-bottom:2px;margin-top:14px;margin-bottom:6px;">Professional Experience</div>
+
+{{ (function(){
+  var exp = $json.professionalExperience;
+  if(typeof exp === 'string'){ try{ exp = JSON.parse(exp); }catch(e){ return '<p>' + exp + '</p>'; } }
+  if(!Array.isArray(exp)) return '';
+  return exp.map(function(role){
+    var html = '<div style="margin-bottom:12px;">';
+    html += '<table style="width:100%;border-collapse:collapse;"><tr>';
+    html += '<td style="font-size:10pt;font-weight:bold;color:#1F3864;">' + (role.title || '') + ' | ' + (role.company || '') + '</td>';
+    html += '<td style="text-align:right;font-size:9pt;color:#595959;">' + (role.duration || '') + '</td>';
+    html += '</tr></table>';
+    if(role.bullets && Array.isArray(role.bullets)){
+      html += '<ul style="margin:4px 0;padding-left:20px;">';
+      role.bullets.forEach(function(b){
+        if(b.trim()) html += '<li style="margin-bottom:2px;font-size:9.5pt;">' + b.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>') + '</li>';
+      });
+      html += '</ul>';
+    }
+    html += '</div>';
+    return html;
+  }).join('');
+})() }}
+
+<div style="font-size:11pt;font-weight:bold;color:#1F3864;text-transform:uppercase;border-bottom:2px solid #1F3864;padding-bottom:2px;margin-top:14px;margin-bottom:6px;">Certifications & Education</div>
+<ul style="margin:4px 0;padding-left:20px;font-size:9.5pt;">
+{{ ($json.certifications || '').split('\n').concat(($json.education || '').split('\n')).filter(function(item){ return item.trim(); }).map(function(item){ return '<li>' + item + '</li>'; }).join('') }}
+</ul>
+
+<div style="font-size:11pt;font-weight:bold;color:#1F3864;text-transform:uppercase;border-bottom:2px solid #1F3864;padding-bottom:2px;margin-top:14px;margin-bottom:6px;">Cover Letter</div>
+<ul style="margin:4px 0;padding-left:20px;">
+{{ $json.coverLetter.split('\n').map(function(l){ return l.trim() ? '<li style="margin-bottom:3px;font-size:10pt;">' + l.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>') + '</li>' : ''; }).join('') }}
+</ul>
+
+<p style="font-size:9pt;color:#999;text-align:center;margin-top:20px;">Generated from verified baseline resume content | {{ $now.format('yyyy-MM-dd HH:mm') }}</p>
+</div>

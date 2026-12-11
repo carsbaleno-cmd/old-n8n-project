@@ -1,0 +1,143 @@
+<div style="font-family:Calibri,sans-serif;max-width:900px;margin:0 auto;padding:20px;">
+
+<h2 style="color:#1F3864;border-bottom:2px solid #1F3864;padding-bottom:6px;">Daily Job Match Report — {{ $json.reportDate }}</h2>
+
+<!-- TODAY'S SCRAPE SUMMARY -->
+<table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
+<tr><td colspan="6" style="padding:10px;background:#1F3864;color:#fff;font-weight:bold;font-size:12pt;text-align:center;">Today's Scrape Summary</td></tr>
+<tr>
+<td style="width:16.6%;padding:12px;text-align:center;background:#E3F2FD;border:1px solid #ccc;">
+<div style="font-size:28pt;font-weight:bold;color:#1565C0;">{{ $json.totalScraped }}</div>
+<div style="font-size:8pt;color:#1565C0;font-weight:bold;">Total Scraped</div></td>
+<td style="width:16.6%;padding:12px;text-align:center;background:#E8EAF6;border:1px solid #ccc;">
+<div style="font-size:28pt;font-weight:bold;color:#283593;">{{ $json.linkedinScraped }}</div>
+<div style="font-size:8pt;color:#283593;font-weight:bold;">LinkedIn</div></td>
+<td style="width:16.6%;padding:12px;text-align:center;background:#E8EAF6;border:1px solid #ccc;">
+<div style="font-size:28pt;font-weight:bold;color:#283593;">{{ $json.indeedScraped }}</div>
+<div style="font-size:8pt;color:#283593;font-weight:bold;">Indeed</div></td>
+<td style="width:16.6%;padding:12px;text-align:center;background:#FFEBEE;border:1px solid #ccc;">
+<div style="font-size:28pt;font-weight:bold;color:#C62828;">{{ $json.totalRejected }}</div>
+<div style="font-size:8pt;color:#C62828;font-weight:bold;">Filtered Out</div></td>
+<td style="width:16.6%;padding:12px;text-align:center;background:#E8F5E9;border:1px solid #ccc;">
+<div style="font-size:28pt;font-weight:bold;color:#2E7D32;">{{ $json.resumeSentCount }}</div>
+<div style="font-size:8pt;color:#2E7D32;font-weight:bold;">Resume Sent</div></td>
+<td style="width:16.6%;padding:12px;text-align:center;background:#FFF8E1;border:1px solid #ccc;">
+<div style="font-size:28pt;font-weight:bold;color:#F57F17;">{{ $json.lowATSCount + $json.noScoreCount + $json.aiFailedCount }}</div>
+<div style="font-size:8pt;color:#F57F17;font-weight:bold;">Not Sent</div></td>
+</tr>
+</table>
+
+<!-- CUMULATIVE JOB TRACKER -->
+<table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
+<tr><td colspan="4" style="padding:8px;background:#0D47A1;color:#fff;font-weight:bold;font-size:10pt;">Cumulative Job Tracker</td></tr>
+<tr>
+<td style="width:25%;padding:12px;text-align:center;background:#E3F2FD;border:1px solid #ccc;">
+<div style="font-size:22pt;font-weight:bold;color:#1565C0;">{{ $json.totalInSheet }}</div>
+<div style="font-size:8pt;color:#1565C0;font-weight:bold;">Total in Tracker</div></td>
+<td style="width:25%;padding:12px;text-align:center;background:#E8F5E9;border:1px solid #ccc;">
+<div style="font-size:22pt;font-weight:bold;color:#2E7D32;">{{ $json.totalApplied }}</div>
+<div style="font-size:8pt;color:#2E7D32;font-weight:bold;">Applied / Interview</div></td>
+<td style="width:25%;padding:12px;text-align:center;background:#FFF8E1;border:1px solid #ccc;">
+<div style="font-size:22pt;font-weight:bold;color:#F57F17;">{{ $json.totalPending }}</div>
+<div style="font-size:8pt;color:#F57F17;font-weight:bold;">Pending Review</div></td>
+<td style="width:25%;padding:12px;text-align:center;background:#F3E5F5;border:1px solid #ccc;">
+<div style="font-size:22pt;font-weight:bold;color:#6A1B9A;">{{ $json.resumeSentCount }}</div>
+<div style="font-size:8pt;color:#6A1B9A;font-weight:bold;">New Today</div></td>
+</tr>
+</table>
+
+<!-- REJECTION & PROCESSING BREAKDOWN -->
+<table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
+<tr><td colspan="4" style="padding:8px;background:#37474F;color:#fff;font-weight:bold;font-size:10pt;">Rejection & Processing Breakdown (Today)</td></tr>
+<tr style="background:#ECEFF1;">
+<td style="padding:6px 10px;border:1px solid #ccc;font-weight:bold;">Reason</td>
+<td style="padding:6px 10px;border:1px solid #ccc;font-weight:bold;text-align:center;">Count</td>
+<td style="padding:6px 10px;border:1px solid #ccc;font-weight:bold;">Reason</td>
+<td style="padding:6px 10px;border:1px solid #ccc;font-weight:bold;text-align:center;">Count</td></tr>
+<tr>
+<td style="padding:5px 10px;border:1px solid #ddd;">Title mismatch</td>
+<td style="padding:5px 10px;border:1px solid #ddd;text-align:center;font-weight:bold;">{{ $json.rejectedByTitle }}</td>
+<td style="padding:5px 10px;border:1px solid #ddd;">Location mismatch</td>
+<td style="padding:5px 10px;border:1px solid #ddd;text-align:center;font-weight:bold;">{{ $json.rejectedByLocation }}</td></tr>
+<tr>
+<td style="padding:5px 10px;border:1px solid #ddd;">Outside 12-hour window / unknown date</td>
+<td style="padding:5px 10px;border:1px solid #ddd;text-align:center;font-weight:bold;">{{ $json.rejectedByAge }}</td>
+<td style="padding:5px 10px;border:1px solid #ddd;">Duplicate</td>
+<td style="padding:5px 10px;border:1px solid #ddd;text-align:center;font-weight:bold;">{{ $json.rejectedByDupe }}</td></tr>
+<tr style="background:#E3F2FD;">
+<td style="padding:5px 10px;border:1px solid #ddd;font-weight:bold;">Already processed (in sheet)</td>
+<td style="padding:5px 10px;border:1px solid #ddd;text-align:center;font-weight:bold;color:#1565C0;">{{ $json.alreadyInSheet }}</td>
+<td style="padding:5px 10px;border:1px solid #ddd;">Skipped (Low PreScore)</td>
+<td style="padding:5px 10px;border:1px solid #ddd;text-align:center;font-weight:bold;">{{ $json.skippedCount }}</td></tr>
+<tr>
+<td style="padding:5px 10px;border:1px solid #ddd;">AI Failed / No Score</td>
+<td style="padding:5px 10px;border:1px solid #ddd;text-align:center;font-weight:bold;">{{ $json.aiFailedCount + $json.noScoreCount }}</td>
+<td style="padding:5px 10px;border:1px solid #ddd;">Low profile match (&lt;70%)</td>
+<td style="padding:5px 10px;border:1px solid #ddd;text-align:center;font-weight:bold;color:#F57F17;">{{ $json.lowATSCount }}</td></tr>
+<tr style="background:#E8F5E9;">
+<td style="padding:5px 10px;border:1px solid #ddd;font-weight:bold;">Resume Sent (profile match 70%+)</td>
+<td style="padding:5px 10px;border:1px solid #ddd;text-align:center;font-weight:bold;color:#2E7D32;">{{ $json.resumeSentCount }}</td>
+<td style="padding:5px 10px;border:1px solid #ddd;font-weight:bold;">Queued (token limit)</td>
+<td style="padding:5px 10px;border:1px solid #ddd;text-align:center;font-weight:bold;color:#0277BD;">{{ $json.queuedCount }}</td></tr>
+<tr style="background:#F5F5F5;">
+<td style="padding:5px 10px;border:1px solid #ddd;font-weight:bold;" colspan="3">Checksum: All categories = Total Scraped</td>
+<td style="padding:5px 10px;border:1px solid #ddd;text-align:center;font-weight:bold;color:{{ $json.checksum === $json.totalScraped ? '#2E7D32' : '#E65100' }};">{{ $json.checksum }} / {{ $json.totalScraped }}{{ $json.checksum === $json.totalScraped ? ' ✓' : '' }}</td></tr>
+</table>
+
+<!-- ATS SCORE DETAILS -->
+<table border="1" cellpadding="6" style="border-collapse:collapse;width:100%;font-size:11px;margin-bottom:8px;">
+<tr style="background:#1F3864;color:#fff;">
+<th style="padding:8px;width:30px;">#</th>
+<th style="padding:8px;">Job Title</th>
+<th style="padding:8px;">Company</th>
+<th style="padding:8px;">Source</th>
+<th style="padding:8px;">Pre-Score<br><span style="font-size:7px;font-weight:normal;">(keyword)</span></th>
+<th style="padding:8px;">Profile Match<br><span style="font-size:7px;font-weight:normal;">(baseline)</span></th>
+<th style="padding:8px;">Profile Match<br><span style="font-size:7px;font-weight:normal;">(resume)</span></th>
+<th style="padding:8px;">Δ</th>
+<th style="padding:8px;">Rec</th>
+<th style="padding:8px;">Status</th>
+<th style="padding:8px;">Link</th>
+</tr>
+{{ ($json.processedJobs || []).map(function(item){ var i = item;
+  var scoreAfter = Number(i.atsScore) || 0;
+  var scoreBefore = Number(i.atsScoreBefore) || 0;
+  var preScoreVal = Number(i.preScore) || 0;
+  var improvement = scoreAfter - scoreBefore;
+  var isFailed = (i.status === 'FAILED' || i.status === 'ParseError');
+  var isSkipped = (i.status || '').indexOf('Skipped') >= 0;
+  var isNoScore = (i.status === 'No Score' || (scoreAfter === 0 && !isFailed && !isSkipped));
+
+  var bg = ''; var statusText = ''; var statusColor = '';
+  var isQueued = (i._reportStatus === 'Queued');
+  if (isQueued) { bg='background:#E1F5FE;'; statusText='Queued'; statusColor='color:#0277BD;font-weight:bold;'; }
+  else if (isSkipped) { bg='background:#F3E5F5;'; statusText='Skipped'; statusColor='color:#6A1B9A;font-weight:bold;'; }
+  else if (isFailed) { bg='background:#FFEBEE;'; statusText='AI Failed'; statusColor='color:#C62828;font-weight:bold;'; }
+  else if (isNoScore) { bg='background:#FFF3E0;'; statusText='No Score'; statusColor='color:#E65100;font-weight:bold;'; }
+  else if (scoreAfter >= 70) { bg='background:#E8F5E9;'; statusText='Resume Sent'; statusColor='color:#2E7D32;font-weight:bold;'; }
+  else { bg='background:#FFF8E1;'; statusText='Low ATS'; statusColor='color:#F57F17;font-weight:bold;'; }
+
+  var preColor = preScoreVal >= 50 ? 'color:#2E7D32;font-weight:bold;' : (preScoreVal >= 25 ? 'color:#1565C0;' : 'color:#999;');
+  var localATS = Number(i.localATS) || 0;
+  var beforeDisplay = isQueued ? (localATS > 0 ? localATS + '%' : '-') : (isFailed || isSkipped) ? '-' : (scoreBefore > 0 ? scoreBefore + '%' : '0%');
+  var afterDisplay = isFailed || isSkipped || isQueued ? '-' : (scoreAfter > 0 ? scoreAfter + '%' : '0%');
+  var improvDisplay = (isFailed || isSkipped || isQueued || scoreAfter === 0) ? '-' : ((improvement >= 0 ? '+' : '') + improvement + '%');
+  var improvColor = improvement >= 20 ? 'color:#2E7D32;font-weight:bold;' : (improvement >= 10 ? 'color:#1565C0;' : 'color:#666;');
+  var link = (i.jobURL && i.jobURL !== '') ? '<a href="' + i.jobURL + '" style="color:#1F3864;font-weight:bold;">Apply</a>' : '-';
+  var rec = i.applyRecommendation || (isQueued ? '-' : isSkipped ? 'Skip' : (isFailed ? 'N/A' : (scoreAfter >= 70 ? 'Yes' : 'No')));
+
+  var rank = i._rank || i.atsRank || '-';
+  return '<tr style="' + bg + '"><td style="padding:6px;text-align:center;font-weight:bold;color:#1F3864;">' + rank + '</td><td style="padding:6px;">' + (i.jobTitle || '') + '</td><td style="padding:6px;">' + (i.company || '') + '</td><td style="padding:6px;text-align:center;font-size:9px;">' + (i.source || '').replace('RSS-LinkedIn','RSS') + '</td><td style="padding:6px;text-align:center;' + preColor + '">' + (preScoreVal || '-') + '</td><td style="padding:6px;text-align:center;">' + beforeDisplay + '</td><td style="padding:6px;text-align:center;font-weight:bold;">' + afterDisplay + '</td><td style="padding:6px;text-align:center;' + improvColor + '">' + improvDisplay + '</td><td style="padding:6px;text-align:center;">' + rec + '</td><td style="padding:6px;text-align:center;' + statusColor + '">' + statusText + '</td><td style="padding:6px;text-align:center;">' + link + '</td></tr>';
+}).join('') }}
+</table>
+
+<table style="width:100%;border-collapse:collapse;font-size:9pt;margin-top:4px;">
+<tr><td style="padding:4px;background:#E8F5E9;border:1px solid #ccc;width:14px;">&nbsp;</td><td style="padding:4px;border:1px solid #ccc;"><strong style="color:#2E7D32;">Resume Sent</strong> — Profile match 70%+</td>
+<td style="padding:4px;background:#FFF8E1;border:1px solid #ccc;width:14px;">&nbsp;</td><td style="padding:4px;border:1px solid #ccc;"><strong style="color:#F57F17;">Low match</strong> — Below 70%</td></tr>
+<tr><td style="padding:4px;background:#FFF3E0;border:1px solid #ccc;">&nbsp;</td><td style="padding:4px;border:1px solid #ccc;"><strong style="color:#E65100;">No Score</strong> — Invalid ranking response</td>
+<td style="padding:4px;background:#F3E5F5;border:1px solid #ccc;">&nbsp;</td><td style="padding:4px;border:1px solid #ccc;"><strong style="color:#6A1B9A;">Skipped</strong> — Low PreScore</td></tr>
+<tr><td style="padding:4px;background:#E1F5FE;border:1px solid #ccc;">&nbsp;</td><td style="padding:4px;border:1px solid #ccc;" colspan="3"><strong style="color:#0277BD;">Queued</strong> — Passed pre-score but not sent to AI (token limit). Shows pre-score only.</td></tr>
+</table>
+
+<p style="font-size:9pt;color:#999;text-align:center;margin-top:14px;">Generated by n8n Job Scraper | {{ $now.format('yyyy-MM-dd HH:mm') }}</p>
+</div>
